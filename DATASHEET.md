@@ -11,7 +11,7 @@ assistance (Claude); the maintainer re-verifies every factual field before any
 publication, upload, or submission.
 
 - **Data set:** VERA seed (`data/seed/`), v0 spine.
-- **As of:** 2026-12-28.
+- **As of:** 2026-12-31.
 - **Counts:** 34 entries, 67 cases (34 positive, 33 negative). Of these, 32 public
   third-party entries (64 cases: 32 positive, 32 negative) and 2 embargoed author
   entries (3 cases: 2 positive, 1 negative). The public-release view
