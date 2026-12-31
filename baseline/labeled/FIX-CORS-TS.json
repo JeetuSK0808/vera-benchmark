@@ -1,0 +1,60 @@
+{
+  "id": "FIX-CORS-TS",
+  "title": "Rule-pack fixture: permissive-cors-localhost (TS)",
+  "class": {
+    "tags": [
+      "2-permissive-cors"
+    ]
+  },
+  "cwe": [
+    "CWE-942",
+    "CWE-346"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-CORS-TS::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-localhost.ts",
+        "line": 7,
+        "code": "app.use(cors({ origin: \"*\", credentials: true }));"
+      }
+    },
+    {
+      "case_id": "FIX-CORS-TS::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-localhost.ts",
+        "line": 11,
+        "code": "app.use(cors({ origin: true, credentials: true }));"
+      }
+    },
+    {
+      "case_id": "FIX-CORS-TS::C3",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-localhost.ts",
+        "line": 15,
+        "code": "app.use(cors({ origin: \"https://app.example.com\", credentials: true }));"
+      }
+    },
+    {
+      "case_id": "FIX-CORS-TS::C4",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-localhost.ts",
+        "line": 19,
+        "code": "app.use(cors({ origin: \"*\" }));"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/permissive-cors-localhost.ts"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

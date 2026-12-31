@@ -1,0 +1,51 @@
+{
+  "id": "FIX-INERTMW-GO",
+  "title": "Rule-pack fixture: inert-auth-middleware-passthrough (GO)",
+  "class": {
+    "tags": [
+      "3-inert-control"
+    ]
+  },
+  "cwe": [
+    "CWE-693",
+    "CWE-862"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-INERTMW-GO::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.go",
+        "line": 8,
+        "code": "func requireAuth(next http.Handler) http.Handler {"
+      }
+    },
+    {
+      "case_id": "FIX-INERTMW-GO::C2",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.go",
+        "line": 16,
+        "code": "func requireAuthReal(next http.Handler) http.Handler {"
+      }
+    },
+    {
+      "case_id": "FIX-INERTMW-GO::C3",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.go",
+        "line": 28,
+        "code": "func logRequests(next http.Handler) http.Handler {"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/inert-auth-middleware-passthrough.go"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

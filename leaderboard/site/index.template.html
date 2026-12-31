@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERA - AI-serving vulnerability detector benchmark</title>
+<meta name="description" content="VERA: a benchmark and leaderboard for detectors of access-control flaws in AI-serving and MCP infrastructure. Scored on find-rate AND false-positive-rate.">
+<style>
+  :root{
+    --bg:#0b0f17; --panel:#121826; --panel2:#0e1420; --line:#223049;
+    --ink:#e7edf7; --mut:#9fb0c9; --dim:#6c7d99;
+    --accent:#58b6ff; --accent2:#7cf0c6; --warn:#ffb86b; --bad:#ff7a90;
+    --chip:#1b2740; --chipink:#aecbff;
+    --maxw:1060px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.55;-webkit-font-smoothing:antialiased;}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .bar{background:#1a1205;border-bottom:1px solid #4a371a;color:#ffd9a3;
+    font-size:13px;padding:7px 20px;text-align:center}
+  header.hero{padding:54px 0 30px;border-bottom:1px solid var(--line);
+    background:radial-gradient(1200px 320px at 20% -40%,rgba(88,182,255,.14),transparent),
+    radial-gradient(900px 260px at 95% -60%,rgba(124,240,198,.10),transparent)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent2);margin:0 0 10px}
+  h1{font-size:40px;line-height:1.08;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}
+  h1 .nm{color:var(--accent)}
+  .full{color:var(--mut);font-size:15px;margin:0 0 18px;font-family:var(--mono)}
+  .lede{font-size:18px;color:var(--ink);max-width:70ch;margin:0 0 22px}
+  .lede b{color:var(--accent2);font-weight:600}
+  .by{font-size:13.5px;color:var(--dim)}
+  .by b{color:var(--mut);font-weight:600}
+  nav.jump{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 2px}
+  nav.jump a{font-size:13px;font-family:var(--mono);color:var(--chipink);
+    background:var(--chip);border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px}
+  nav.jump a:hover{border-color:var(--accent);text-decoration:none}
+
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+  h2 .n{font-family:var(--mono);color:var(--dim);font-size:15px;margin-right:10px}
+  .sub{color:var(--mut);margin:0 0 20px;max-width:78ch}
+
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 4px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .tile .v{font-size:30px;font-weight:700;letter-spacing:-.02em;font-family:var(--mono)}
+  .tile .v.accent{color:var(--accent)}
+  .tile .v.accent2{color:var(--accent2)}
+  .tile .k{color:var(--mut);font-size:12.5px;margin-top:3px}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--panel2);color:var(--mut);font-weight:600;font-size:12px;
+    text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+  .rank{font-family:var(--mono);color:var(--dim);font-weight:700}
+  .dname{font-weight:650;color:var(--ink)}
+  .dver{color:var(--dim);font-family:var(--mono);font-size:12px}
+  .note{color:var(--mut);font-size:13px;margin-top:5px;max-width:60ch}
+  .chip{display:inline-block;background:var(--chip);color:var(--chipink);
+    border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:11.5px;
+    font-family:var(--mono);margin:1px 3px 1px 0;white-space:nowrap}
+  .chip.kind{color:var(--accent2);border-color:#235}
+  .chip.cwe{color:var(--warn);border-color:#4a371a}
+  .metric{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+  .mval{font-family:var(--mono);min-width:52px;text-align:right}
+  .mbar{height:7px;width:66px;border-radius:999px;background:#1a2336;overflow:hidden;flex:none}
+  .mbar>i{display:block;height:100%;border-radius:999px}
+  .good>i{background:linear-gradient(90deg,#2f7,var(--accent2))}
+  .warnbar>i{background:linear-gradient(90deg,var(--warn),var(--bad))}
+  .best{color:var(--accent2)}
+  caption,.cap{caption-side:bottom;color:var(--dim);font-size:12.5px;
+    padding:10px 14px;text-align:left}
+  figure.fig{margin:0 0 20px;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:16px 16px 12px}
+  figure.fig svg{display:block;width:100%;height:auto;max-width:740px;margin:0 auto}
+  figure.fig figcaption{color:var(--mut);font-size:13px;margin-top:8px;max-width:76ch}
+
+  .classgrid{display:grid;grid-template-columns:1fr;gap:0}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 2px 0;color:var(--mut);font-size:13px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .dot.g{background:var(--accent2)} .dot.w{background:var(--warn)}
+
+  .corpus-meta{color:var(--mut);margin:0 0 16px}
+  .corpus-meta b{color:var(--ink)}
+  .idlink{font-family:var(--mono);font-size:13px;white-space:nowrap}
+  details.embargo{margin-top:14px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:0 14px}
+  details.embargo summary{cursor:pointer;padding:12px 0;color:var(--mut);font-size:14px}
+  details.embargo p{color:var(--dim);font-size:13.5px;margin:0 0 12px;max-width:80ch}
+
+  pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:14px 16px;overflow:auto;font-family:var(--mono);font-size:13px;color:#cfe}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .mcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .mcard h3{margin:0 0 8px;font-size:16px}
+  .mcard p{color:var(--mut);margin:0 0 10px;font-size:14px}
+  ul.tight{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+  ul.tight li{margin:4px 0}
+  code{font-family:var(--mono);background:#0d1626;border:1px solid var(--line);
+    border-radius:5px;padding:1px 6px;font-size:12.5px;color:#bfe3ff}
+
+  footer{padding:34px 0 60px;color:var(--dim);font-size:13px}
+  footer p{margin:0 0 9px;max-width:90ch}
+  footer b{color:var(--mut)}
+  .ok{color:var(--accent2)}
+  @media(max-width:760px){
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .cols{grid-template-columns:1fr}
+    h1{font-size:31px}
+    .hide-sm{display:none}
+    thead th{font-size:11px}
+    th,td{padding:10px 10px}
+  }
+</style>
+</head>
+<body>
+<div class="bar" id="namebar">Working name "VERA" - pending the author's final name. Metrics are reproducible with the local scorer; source loci are author-verified before publication.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Benchmark &amp; leaderboard</p>
+    <h1><span class="nm" id="h-name">VERA</span> <span id="h-full-inline"></span></h1>
+    <p class="full" id="h-full"></p>
+    <p class="lede">A benchmark that measures how well a security tool finds a specific, real class of access-control bugs in <b>AI-serving and MCP infrastructure</b> - and, just as importantly, <b>how often it falsely flags safe code</b>. Most vulnerability benchmarks report only the first number. VERA reports both.</p>
+    <p class="by">Author: <b id="h-author">-</b> &nbsp;&middot;&nbsp; Generated <span id="h-date">-</span> &nbsp;&middot;&nbsp; Stdlib-only, offline, reproducible</p>
+    <nav class="jump">
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#classes">Flaw classes</a>
+      <a href="#corpus">Real-world corpus</a>
+      <a href="#method">Methodology</a>
+      <a href="#submit">Submit a detector</a>
+    </nav>
+  </div>
+</header>
+
+<section id="overview">
+  <div class="wrap">
+    <div class="tiles" id="tiles"></div>
+    <p class="sub" style="margin-top:16px">Existing vulnerability benchmarks score a detector on find-rate alone, so a tool that flags <em>everything</em> looks perfect. VERA pairs every real vulnerability with a <b>negative</b> case - the fixed revision, or the correctly-guarded sibling route - so a detector that cries wolf on safe code is penalised. That is the metric the field omits.</p>
+  </div>
+</section>
+
+<section id="leaderboard">
+  <div class="wrap">
+    <h2><span class="n">01</span>Leaderboard</h2>
+    <p class="sub">Detectors ranked by F1 (find-rate balanced against false-positive-rate) on the VERA fixture set. The two rows below are the project's own <b>reference baselines</b>, published so an entrant knows exactly what to beat. A real detector - static analyzer, LLM scanner, hybrid, or rule pack - submits a findings file and is scored the same way.</p>
+    <figure class="fig">__VERA_FIG__<figcaption>Every detector is placed by what it catches (find-rate, up) against how often it cries wolf (false-positive-rate, right). The ideal sits top-left. The reference baselines sit far from it - and a find-rate-only benchmark would hide exactly that gap.</figcaption></figure>
+    <div class="card">
+      <table id="lb">
+        <thead><tr>
+          <th class="num">#</th><th>Detector</th>
+          <th class="num">Find-rate</th><th class="num">False-pos rate</th>
+          <th class="num hide-sm">Precision</th><th class="num">F1</th>
+          <th class="num hide-sm">Flagged</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="cap" id="lb-cap"></div>
+    </div>
+    <div class="legend">
+      <span><i class="dot g"></i> Find-rate - higher is better (caught the bug)</span>
+      <span><i class="dot w"></i> False-positive rate - lower is better (did not flag safe code)</span>
+    </div>
+  </div>
+</section>
+
+<section id="classes">
+  <div class="wrap">
+    <h2><span class="n">02</span>The flaw classes</h2>
+    <p class="sub">VERA is built around one coherent class of access-control bug in AI-serving infrastructure: a control that is <b>present but inert</b>, applied to <b>one route or method but not its sibling</b>, or <b>absent on a loopback-bound transport</b>. Three sub-types carry the fixture set. Both baselines are weak on the broader framework variants - that coverage gap is the point of the benchmark.</p>
+    <div class="card classgrid">
+      <table id="classtbl">
+        <thead><tr>
+          <th>Flaw class</th><th class="num">Cases</th>
+          <th class="num">regex find/fp</th><th class="num">AST find/fp</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="class-blurbs" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<section id="corpus">
+  <div class="wrap">
+    <h2><span class="n">03</span>Real-world corpus</h2>
+    <p class="corpus-meta" id="corpus-meta"></p>
+    <p class="sub">Every entry is a real, disclosed vulnerability in the flaw class, drawn from public records (NVD, GitHub Security Advisories, OSV). The benchmark exists because these bugs are real and recurring across the AI-serving ecosystem - MCP SDKs, inference servers, agent frameworks, model gateways. Facts are recorded; advisory prose is summarised, never reproduced.</p>
+    <div class="card">
+      <table id="corpustbl">
+        <thead><tr>
+          <th>Vulnerability</th><th class="hide-sm">Vendor</th>
+          <th>Class</th><th class="hide-sm">CWE</th><th class="num">Fixed</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="cap" id="corpus-cap"></div>
+    </div>
+    <details class="embargo">
+      <summary id="embargo-sum">Embargoed author findings (counted, not listed)</summary>
+      <p id="embargo-body"></p>
+    </details>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <h2><span class="n">04</span>Methodology</h2>
+    <p class="sub">Scoring is closed-world over a fixed, versioned pool of labeled cases. A case is a single code locus labeled <b>positive</b> (the vulnerability - flag it) or <b>negative</b> (the fix or guarded sibling - do not). Unknown ids are ignored, so a detector cannot game the score by emitting junk.</p>
+    <div class="cols">
+      <div class="mcard">
+        <h3>How a score is computed</h3>
+        <pre>TP = positives flagged     FN = positives missed
+FP = negatives flagged     TN = negatives left alone
+
+find_rate (recall)  = TP / (TP + FN)
+false_positive_rate = FP / (FP + TN)
+precision           = TP / (TP + FP)
+f1                  = 2*P*R / (P + R)</pre>
+        <ul class="tight" id="integrity-list"></ul>
+      </div>
+      <div class="mcard" id="submit">
+        <h3>Submit a detector</h3>
+        <p>Run your detector however you like; submit one JSON file listing the case ids you flag as vulnerable.</p>
+        <pre>{
+  "detector": { "name": "...", "version": "...",
+                "kind": "static|llm|hybrid|rules" },
+  "flagged": [ "MCP-INSPECTOR-2025-49596::vuln", ... ]
+}</pre>
+        <p>Score it with the stdlib scorer (no network):</p>
+        <pre>python3 harness/score.py \
+  --labeled data/seed \
+  --findings your_submission.json --json</pre>
+        <p>Reproduce the baselines: <code>./baseline/run.sh</code>. The full submission format and ranking policy are in <code>leaderboard/README.md</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p id="f-ai"></p>
+    <p><b>Integrity.</b> The public set excludes embargoed author findings; round data is built with <code>--exclude-embargoed</code>. VERA publishes references and detection artifacts, never weaponised exploits. Provenance and license for every case are preserved; third-party cases are labeled as such and never presented as the author's own work.</p>
+    <p><b>Reproducibility.</b> Every number on this page comes from the local scorer run on the local labeled set. No network calls are made by any VERA tool. <span class="ok" id="f-semgrep"></span></p>
+    <p id="f-name"></p>
+  </div>
+</footer>
+
+<script id="vera-data" type="application/json">__VERA_DATA__</script>
+<script>
+(function(){
+  "use strict";
+  var D;
+  try { D = JSON.parse(document.getElementById("vera-data").textContent); }
+  catch(e){ document.body.insertAdjacentHTML("afterbegin",
+    "<div class='bar'>data failed to load</div>"); return; }
+
+  var pct = function(x){ return (x==null)?"-":(x*100).toFixed(1)+"%"; };
+  var esc = function(s){ var d=document.createElement("div"); d.textContent=(s==null?"":String(s)); return d.innerHTML; };
+  var el = function(id){ return document.getElementById(id); };
+
+  // Header
+  el("h-name").textContent = D.benchmark;
+  el("h-full").textContent = D.full_name;
+  el("h-author").textContent = D.author;
+  el("h-date").textContent = D.generated;
+  el("f-semgrep").textContent = "Rule pack: " + (D.integrity.semgrep||"");
+  el("f-ai").innerHTML = "<b>AI assistance.</b> " + esc(D.ai_assistance);
+  el("f-name").innerHTML = D.working_name
+    ? "<b>Note.</b> \u201C"+esc(D.benchmark)+"\u201D is a working name, pending the author's final choice; rename before any public release."
+    : "";
+
+  // Tiles
+  var c = D.corpus, fx = D.fixture_set;
+  var tiles = [
+    {v:c.public_count, k:"public real-world CVEs", cls:"accent"},
+    {v:c.vendor_count, k:"vendors / projects affected", cls:""},
+    {v:D.classes.length, k:"flaw sub-classes", cls:""},
+    {v:fx.n_cases, k:"labeled cases ("+fx.positives+" pos / "+fx.negatives+" neg)", cls:"accent2"}
+  ];
+  el("tiles").innerHTML = tiles.map(function(t){
+    return "<div class='tile'><div class='v "+t.cls+"'>"+t.v+"</div><div class='k'>"+t.k+"</div></div>";
+  }).join("");
+
+  // Leaderboard
+  var mbar = function(x, good){
+    var w = Math.max(0, Math.min(1, x==null?0:x))*100;
+    return "<span class='metric'><span class='mval'>"+pct(x)+"</span>"+
+      "<span class='mbar "+(good?"good":"warnbar")+"'><i style='width:"+w.toFixed(0)+"%'></i></span></span>";
+  };
+  var lb = D.leaderboard, bestF1 = Math.max.apply(null, lb.map(function(r){return r.overall.f1;}));
+  el("lb").querySelector("tbody").innerHTML = lb.map(function(r){
+    var o=r.overall, d=r.detector, isBest=(o.f1===bestF1);
+    return "<tr>"+
+      "<td class='num rank'>"+r.rank+"</td>"+
+      "<td><span class='dname'>"+esc(d.name)+"</span> <span class='dver'>v"+esc(d.version)+"</span>"+
+        " <span class='chip kind'>"+esc(d.kind)+"</span>"+
+        (d.note?"<div class='note'>"+esc(d.note)+"</div>":"")+"</td>"+
+      "<td class='num'>"+mbar(o.find_rate,true)+"</td>"+
+      "<td class='num'>"+mbar(o.false_positive_rate,false)+"</td>"+
+      "<td class='num hide-sm'>"+pct(o.precision)+"</td>"+
+      "<td class='num"+(isBest?" best":"")+"'>"+(o.f1!=null?o.f1.toFixed(3):"-")+"</td>"+
+      "<td class='num hide-sm'>"+r.n_flagged+"</td>"+
+    "</tr>";
+  }).join("");
+  el("lb-cap").textContent = "Scored on the VERA fixture set: "+fx.n_entries+
+    " labeled entries, "+fx.n_cases+" cases ("+fx.positives+" positive / "+fx.negatives+
+    " negative). The fixture set is the synthetic-but-faithful code corpus the reference "+
+    "baselines can run on directly; the real-world CVE corpus below is its provenance.";
+
+  // Classes
+  var fmtFF = function(m){ return pct(m.find_rate)+" / "+pct(m.false_positive_rate); };
+  el("classtbl").querySelector("tbody").innerHTML = D.classes.map(function(k){
+    return "<tr>"+
+      "<td><b>"+esc(k.label)+"</b><div class='dver'>"+esc(k.key)+"</div></td>"+
+      "<td class='num'>"+k.positives+" / "+k.negatives+"</td>"+
+      "<td class='num'>"+fmtFF(k.regex)+"</td>"+
+      "<td class='num'>"+fmtFF(k.ast)+"</td>"+
+    "</tr>";
+  }).join("");
+  el("class-blurbs").innerHTML = D.classes.map(function(k){
+    return "<div class='mcard' style='margin-bottom:10px'><h3>"+esc(k.label)+"</h3>"+
+      "<p style='margin:0'>"+esc(k.blurb)+"</p></div>";
+  }).join("");
+
+  // Corpus
+  el("corpus-meta").innerHTML = "<b>"+c.public_count+"</b> public vulnerabilities across <b>"+
+    c.vendor_count+"</b> vendors and <b>"+c.ecosystem_count+"</b> ecosystems ("+
+    esc(c.ecosystems.join(", "))+"). "+
+    (c.embargoed_count>0?("<b>"+c.embargoed_count+"</b> further author findings are under coordinated-disclosure embargo and excluded from the public set."):"");
+  var tagChips = function(tags){ return (tags||[]).map(function(t){return "<span class='chip'>"+esc(t)+"</span>";}).join(""); };
+  var cweChips = function(ws){ return (ws||[]).map(function(w){return "<span class='chip cwe'>"+esc(w)+"</span>";}).join(""); };
+  el("corpustbl").querySelector("tbody").innerHTML = c.entries.map(function(e){
+    var idcell = e.ref_url
+      ? "<a class='idlink' href='"+esc(e.ref_url)+"' target='_blank' rel='noopener noreferrer'>"+esc(e.id)+"</a>"
+      : "<span class='idlink'>"+esc(e.id)+"</span>";
+    return "<tr>"+
+      "<td>"+idcell+"<div class='note'>"+esc(e.title)+"</div></td>"+
+      "<td class='hide-sm'>"+esc(e.vendor)+"<div class='dver'>"+esc(e.ecosystem)+"</div></td>"+
+      "<td>"+tagChips(e.class_tags)+"</td>"+
+      "<td class='hide-sm'>"+cweChips(e.cwe)+"</td>"+
+      "<td class='num'>"+esc(e.fixed_version||"-")+"</td>"+
+    "</tr>";
+  }).join("");
+  el("corpus-cap").textContent = "Each row links to its primary public reference. Loci are recorded for scoring and author-verified before publication.";
+  el("embargo-sum").textContent = c.embargoed_count+" embargoed author finding(s) - counted in totals, never listed with loci";
+  el("embargo-body").textContent = "These are the author's own static-source findings in the same flaw class, prepared for coordinated disclosure to the relevant vendor and not yet fixed. Publishing their loci before disclosure would be a premature release, so VERA excludes them from the public set (the scorer's --exclude-embargoed flag) and this site lists only their count. They re-enter the public corpus after a vendor fix and advisory, or on the author's explicit go-ahead.";
+
+  // Integrity list
+  var ig = D.integrity;
+  var items = [
+    "Closed-world scoring: unknown case ids are ignored, not scored.",
+    (ig.stdlib_only?"Scorer is Python standard-library only - no third-party packages.":""),
+    (ig.no_network?"No network access in any VERA tool.":""),
+    ig.semgrep+"."
+  ].filter(Boolean);
+  el("integrity-list").innerHTML = items.map(function(i){return "<li>"+esc(i)+"</li>";}).join("");
+})();
+</script>
+</body>
+</html>

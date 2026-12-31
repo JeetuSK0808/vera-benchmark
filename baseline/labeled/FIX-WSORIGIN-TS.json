@@ -1,0 +1,60 @@
+{
+  "id": "FIX-WSORIGIN-TS",
+  "title": "Rule-pack fixture: missing-ws-server-origin-validation (TS)",
+  "class": {
+    "tags": [
+      "1-loopback-origin"
+    ]
+  },
+  "cwe": [
+    "CWE-1385",
+    "CWE-346"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-WSORIGIN-TS::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/missing-ws-server-origin-validation.ts",
+        "line": 7,
+        "code": "const wss = new WebSocketServer({ port: 8080 });"
+      }
+    },
+    {
+      "case_id": "FIX-WSORIGIN-TS::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/missing-ws-server-origin-validation.ts",
+        "line": 11,
+        "code": "const wss2 = new WebSocket.Server({ port: 8081, path: \"/ws\" });"
+      }
+    },
+    {
+      "case_id": "FIX-WSORIGIN-TS::C3",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/missing-ws-server-origin-validation.ts",
+        "line": 15,
+        "code": "const wss3 = new ws.Server({ server: httpServer });"
+      }
+    },
+    {
+      "case_id": "FIX-WSORIGIN-TS::C4",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/missing-ws-server-origin-validation.ts",
+        "line": 19,
+        "code": "const wss4 = new WebSocketServer({"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/missing-ws-server-origin-validation.ts"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

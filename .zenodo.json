@@ -1,0 +1,16 @@
+{
+  "title": "VERA: a benchmark for inert, sibling-route, and missing-Origin access-control flaws in AI-serving and MCP infrastructure",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "version": "1.0.0",
+  "creators": [
+    { "name": "Kannan, Satyajeeth Suresh", "affiliation": "The Quintessential Gate" }
+  ],
+  "description": "VERA is a labeled benchmark and detector suite for a recurring access-control failure class in AI model-serving, Model Context Protocol (MCP), and agent infrastructure: a protection enforced on one route or transport but left off a sibling that reaches the same resource, present-but-inert controls, missing WebSocket Origin validation, permissive CORS on local servers, and bypassable read-only or scope guards. The public corpus holds OSV-verified, publicly disclosed CVEs across many vendors and ecosystems, with reference detectors (Semgrep/CodeQL and AST/regex baselines), a scoring harness that reports both find-rate and false-positive-rate, and a leaderboard. Built by Satyajeeth Suresh Kannan with AI assistance; see README and CITATION.cff.",
+  "keywords": [
+    "AI security", "Model Context Protocol", "MCP", "LLM infrastructure",
+    "access control", "authorization", "CSWSH", "CORS", "WebSocket", "SSRF",
+    "benchmark", "CWE-863", "CWE-346", "CWE-942", "vulnerability detection"
+  ]
+}

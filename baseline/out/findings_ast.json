@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "name": "vera-baseline-ast",
+    "version": "0.2",
+    "kind": "static-ast+regex",
+    "note": "Stronger stdlib baseline: Python loci classified with the ast module (CORS wildcard+credentials, inert/no-op auth guards, empty-credential middleware, DNS-rebinding-off); non-Python loci fall back to the detect.py regex heuristics. No network."
+  },
+  "flagged": [
+    "FIX-CORS-PY::C1",
+    "FIX-CORS-PY::C2",
+    "FIX-CORS-TS::C1",
+    "FIX-CORS-TS::C3",
+    "FIX-CORS-TS::C4",
+    "FIX-INERT-GO::C1",
+    "FIX-INERT-PY::C1",
+    "FIX-INERT-PY::C2",
+    "FIX-INERT-PY::C5",
+    "FIX-INERT-PY::C6",
+    "FIX-INERT-TS::C1",
+    "FIX-INERT-TS::C2",
+    "FIX-LOOPBACK-GO::C1",
+    "FIX-LOOPBACK-GO::C2",
+    "FIX-LOOPBACK-PY::C1",
+    "FIX-LOOPBACK-PY::C2",
+    "FIX-LOOPBACK-TS::C1",
+    "FIX-LOOPBACK-TS::C2",
+    "FIX-LOOPBACK-TS::C3"
+  ]
+}

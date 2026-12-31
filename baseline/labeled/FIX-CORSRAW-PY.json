@@ -1,0 +1,177 @@
+{
+  "id": "FIX-CORSRAW-PY",
+  "title": "Rule-pack fixture: permissive-cors-raw (PY)",
+  "class": {
+    "tags": [
+      "2-permissive-cors"
+    ]
+  },
+  "cwe": [
+    "CWE-942",
+    "CWE-346"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-CORSRAW-PY::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 13,
+        "code": "resp.headers[\"Access-Control-Allow-Origin\"] = request.headers.get(\"Origin\")"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 17,
+        "code": "response.headers[\"Access-Control-Allow-Origin\"] = request.headers[\"Origin\"]"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C3",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 21,
+        "code": "resp.headers[\"Access-Control-Allow-Origin\"] = \"https://app.example.com\""
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C4",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 25,
+        "code": "resp.headers[\"X-Debug-Origin\"] = request.headers.get(\"Origin\")"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C5",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 35,
+        "code": "resp.headers[\"Access-Control-Allow-Origin\"] = \"*\""
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C6",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 42,
+        "code": "resp.headers[\"Access-Control-Allow-Origin\"] = \"https://app.example.com\""
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C7",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 49,
+        "code": "resp.headers[\"Access-Control-Allow-Origin\"] = \"*\""
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C8",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 59,
+        "code": "CORS(app, supports_credentials=True)"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C9",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 63,
+        "code": "CORS(app, origins=\"*\", supports_credentials=True)"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C10",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 67,
+        "code": "CORS(app, supports_credentials=True, origins=[\"*\"])"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C11",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 71,
+        "code": "@cross_origin(supports_credentials=True)"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C12",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 77,
+        "code": "CORS(app, origins=[\"https://app.example.com\"], supports_credentials=True)"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C13",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 81,
+        "code": "CORS(app, origins=\"*\")"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C14",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 85,
+        "code": "CORS(app, resources={r\"/api/*\": {\"origins\": \"https://app.example.com\"}}, supports_credentials=True)"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C15",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 89,
+        "code": "@cross_origin(origins=[\"https://app.example.com\"], supports_credentials=True)"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C16",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 100,
+        "code": "cors = aiohttp_cors.setup(app, defaults={\"*\": aiohttp_cors.ResourceOptions(allow_credentials=True, expose_headers=\"*\")})"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-PY::C17",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.py",
+        "line": 104,
+        "code": "cors_safe = aiohttp_cors.setup(app, defaults={\"https://app.example.com\": aiohttp_cors.ResourceOptions(allow_credentials=True)})"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/permissive-cors-raw.py"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

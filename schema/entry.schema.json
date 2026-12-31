@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/vera/entry.schema.json",
+  "title": "VERA labeled entry",
+  "description": "One real-world vulnerability in the VERA flaw class (a security control that is absent, inert, or applied on one path but not its sibling, on AI model-serving / MCP infrastructure). An entry carries one or more labeled cases. WORKING NAME 'VERA' - Jeetu to approve or rename. Note: factual metadata (CVE ids, versions, CWE ids, URLs) is recorded; third-party advisory PROSE is never reproduced, only summarized in the author's own words.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "class", "cwe", "target", "affected", "cases", "provenance"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]{2,}$",
+      "description": "Stable unique entry id. Author findings end in -JSK (initials of Satyajeeth Suresh Kannan) to distinguish them from third-party public cases."
+    },
+    "title": { "type": "string", "minLength": 4 },
+    "summary": {
+      "type": "string",
+      "description": "One or two sentences, written originally by the entry author. Do not paste advisory text."
+    },
+    "class": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tags"],
+      "properties": {
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "description": "Flaw-class sub-tags. Recommended controlled vocabulary (extend as needed): 'absent-control' (the control does not exist on a reachable network transport), 'inert-default' (the control exists but is disabled/ineffective by default), 'permissive-default' (the control defaults to allow-all, e.g. origins='*'), 'sibling-path-asymmetry' (a control enforced on one route/surface but not its sibling), 'one-hop-only' (a check applied to the first request but not to redirects/subsequent hops), 'loopback-transport' (reachable because a loopback-bound transport is defeated via the browser/DNS-rebinding deputy)."
+        },
+        "description": { "type": "string" }
+      }
+    },
+    "cwe": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^CWE-[0-9]+$" },
+      "description": "One or more CWE ids, most specific first."
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url", "kind"],
+      "properties": {
+        "name": { "type": "string", "description": "Repository or package name, e.g. 'example-org/example-repo-a' or '@modelcontextprotocol/inspector'." },
+        "ecosystem": { "type": "string", "description": "e.g. 'github', 'npm', 'go', 'pypi'." },
+        "url": { "type": "string", "format": "uri" },
+        "kind": {
+          "type": "string",
+          "description": "What it is, e.g. 'mcp-server', 'mcp-tooling', 'mcp-db-gateway', 'model-serving-frontend', 'sdk'."
+        },
+        "vendor": { "type": "string" }
+      }
+    },
+    "affected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["versions"],
+      "properties": {
+        "versions": { "type": "string", "description": "Human-readable affected range, e.g. '< 0.14.1' or 'main @ cd28951'." },
+        "commit": { "type": ["string", "null"], "description": "Affected commit SHA if pinned, else null." },
+        "ref_url": { "type": "string", "format": "uri" }
+      }
+    },
+    "fixed": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Omitted or null fields are allowed for an unfixed (e.g. embargoed) finding.",
+      "properties": {
+        "version": { "type": ["string", "null"] },
+        "commit": { "type": ["string", "null"] },
+        "commit_url": { "type": ["string", "null"], "format": "uri" },
+        "pr_url": { "type": ["string", "null"], "format": "uri" }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Independently-judgeable loci. At least one 'positive' is expected; include 'negative' cases (the fixed revision and/or the correctly-guarded sibling) so a false-positive rate is measurable.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "kind", "locus", "rationale"],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "description": "Globally unique within a labeled set. Convention: '<entry-id>::<local>' e.g. 'AUTHOR-FINDING-A-2026-JSK::vuln'."
+          },
+          "kind": { "type": "string", "enum": ["positive", "negative"] },
+          "locus": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ref", "description"],
+            "properties": {
+              "ref": { "type": "string", "description": "Version or commit the locus is read at, e.g. '0.14.0' or 'cd28951'." },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "path": { "type": "string" },
+                    "symbol": { "type": "string", "description": "Function/handler name." },
+                    "lines": { "type": "string", "description": "Line or range, e.g. '92' or '113-122'." }
+                  },
+                  "required": ["path"]
+                }
+              },
+              "description": { "type": "string" }
+            }
+          },
+          "minimized_repro": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "A REFERENCE to a minimized reproducer or detection artifact (a path, PR, advisory, or report). Not an executable exploit. VERA stores detection/static artifacts only and never ships weaponized exploit code.",
+            "properties": {
+              "reference": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          },
+          "rationale": { "type": "string", "description": "Why this locus is labeled positive or negative." }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["discovered_by", "source", "source_urls", "data_license", "added_by", "disclosure_status"],
+      "properties": {
+        "discovered_by": {
+          "type": "string",
+          "description": "Who found it. For author findings: 'Satyajeeth Suresh Kannan'. For third-party public CVEs: the credited reporter or 'Third-party public disclosure (see source_urls)'. Never relabel another party's finding as the author's."
+        },
+        "source": { "type": "string", "description": "e.g. 'NVD + GitHub Security Advisory' or 'Author static source review (public code)'." },
+        "source_urls": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "data_license": {
+          "type": "string",
+          "description": "License/terms of the referenced data, e.g. 'CVE Record: CC0 1.0 (MITRE CVE Program terms); GHSA text: CC-BY-4.0; summarized, not reproduced'."
+        },
+        "added_by": { "type": "string", "description": "Who assembled this entry and how, including AI-assistance disclosure." },
+        "disclosure_status": {
+          "type": "string",
+          "enum": ["public-fixed", "public-unfixed", "reported-private", "embargoed-private"],
+          "description": "'public-fixed' third-party CVE with a public fix; 'embargoed-private' an author finding not yet publicly disclosed or fixed (must not be published until the gate is met)."
+        },
+        "embargo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "public_release": { "type": "boolean", "description": "false = exclude from any public dataset release until 'gate' is met." },
+            "reason": { "type": "string" },
+            "gate": { "type": "string", "description": "What must happen before public release, e.g. 'vendor fix + public advisory'." }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "ai_assistance": {
+      "type": "string",
+      "description": "Plain disclosure of any AI assistance used to assemble or analyze this entry."
+    }
+  }
+}

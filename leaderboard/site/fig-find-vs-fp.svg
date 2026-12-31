@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" role="img" aria-label="Find-rate versus false-positive-rate for VERA detectors">
+<rect width="760" height="440" fill="#0b0f17"/>
+<rect x="70" y="34" width="475" height="350" fill="#121826" stroke="#223049"/>
+<line x1="70.0" y1="34" x2="70.0" y2="384" stroke="#1a2336" stroke-width="1"/>
+<text x="70.0" y="402" fill="#9fb0c9" font-size="11" text-anchor="middle">0%</text>
+<line x1="165.0" y1="34" x2="165.0" y2="384" stroke="#1a2336" stroke-width="1"/>
+<text x="165.0" y="402" fill="#9fb0c9" font-size="11" text-anchor="middle">10%</text>
+<line x1="260.0" y1="34" x2="260.0" y2="384" stroke="#1a2336" stroke-width="1"/>
+<text x="260.0" y="402" fill="#9fb0c9" font-size="11" text-anchor="middle">20%</text>
+<line x1="355.0" y1="34" x2="355.0" y2="384" stroke="#1a2336" stroke-width="1"/>
+<text x="355.0" y="402" fill="#9fb0c9" font-size="11" text-anchor="middle">30%</text>
+<line x1="450.0" y1="34" x2="450.0" y2="384" stroke="#1a2336" stroke-width="1"/>
+<text x="450.0" y="402" fill="#9fb0c9" font-size="11" text-anchor="middle">40%</text>
+<line x1="545.0" y1="34" x2="545.0" y2="384" stroke="#1a2336" stroke-width="1"/>
+<text x="545.0" y="402" fill="#9fb0c9" font-size="11" text-anchor="middle">50%</text>
+<line x1="70" y1="384.0" x2="545" y2="384.0" stroke="#1a2336" stroke-width="1"/>
+<text x="60" y="388.0" fill="#9fb0c9" font-size="11" text-anchor="end">0%</text>
+<line x1="70" y1="314.0" x2="545" y2="314.0" stroke="#1a2336" stroke-width="1"/>
+<text x="60" y="318.0" fill="#9fb0c9" font-size="11" text-anchor="end">20%</text>
+<line x1="70" y1="244.0" x2="545" y2="244.0" stroke="#1a2336" stroke-width="1"/>
+<text x="60" y="248.0" fill="#9fb0c9" font-size="11" text-anchor="end">40%</text>
+<line x1="70" y1="174.0" x2="545" y2="174.0" stroke="#1a2336" stroke-width="1"/>
+<text x="60" y="178.0" fill="#9fb0c9" font-size="11" text-anchor="end">60%</text>
+<line x1="70" y1="104.0" x2="545" y2="104.0" stroke="#1a2336" stroke-width="1"/>
+<text x="60" y="108.0" fill="#9fb0c9" font-size="11" text-anchor="end">80%</text>
+<line x1="70" y1="34.0" x2="545" y2="34.0" stroke="#1a2336" stroke-width="1"/>
+<text x="60" y="38.0" fill="#9fb0c9" font-size="11" text-anchor="end">100%</text>
+<text x="307.5" y="426" fill="#9fb0c9" font-size="12.5" text-anchor="middle">False-positive rate  (lower is better -&gt;)</text>
+<text transform="translate(18,209.0) rotate(-90)" fill="#9fb0c9" font-size="12.5" text-anchor="middle">Find-rate  (higher is better -&gt;)</text>
+<polygon points="70.0,25.0 72.6,31.4 79.0,34.0 72.6,36.6 70.0,43.0 67.4,36.6 61.0,34.0 67.4,31.4" fill="#ffd27d" opacity="0.95"/>
+<text x="82.0" y="38.0" fill="#ffd27d" font-size="11.5" font-weight="600">Ideal detector</text>
+<text x="82.0" y="52.0" fill="#6c7d99" font-size="10">find 100% / fp 0%</text>
+<text x="567.0" y="42.0" fill="#e7edf7" font-size="12" font-weight="600">Detectors</text>
+<circle cx="147.0" cy="244.0" r="7" fill="#7cf0c6" stroke="#0b0f17" stroke-width="1.5"/>
+<text x="147.0" y="247.5" fill="#0b0f17" font-size="10.5" text-anchor="middle" font-weight="700">1</text>
+<circle cx="573.0" cy="66.0" r="6" fill="#7cf0c6"/>
+<text x="585.0" y="70.0" fill="#e7edf7" font-size="11.5" font-weight="600">1. vera-baseline-ast</text>
+<text x="585.0" y="84.0" fill="#9fb0c9" font-size="10">find 40.0% / fp 8.1% / F1 0.54</text>
+<circle cx="198.3" cy="270.2" r="7" fill="#58b6ff" stroke="#0b0f17" stroke-width="1.5"/>
+<text x="198.3" y="273.8" fill="#0b0f17" font-size="10.5" text-anchor="middle" font-weight="700">2</text>
+<circle cx="573.0" cy="100.0" r="6" fill="#58b6ff"/>
+<text x="585.0" y="104.0" fill="#e7edf7" font-size="11.5" font-weight="600">2. vera-baseline-grep</text>
+<text x="585.0" y="118.0" fill="#9fb0c9" font-size="10">find 32.5% / fp 13.5% / F1 0.45</text>
+<text x="70" y="20" fill="#6c7d99" font-size="10">VERA fixture set, 77 cases. Both baselines published to be beaten.</text>
+</svg>

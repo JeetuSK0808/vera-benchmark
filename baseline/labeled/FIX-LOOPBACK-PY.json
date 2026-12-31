@@ -1,0 +1,51 @@
+{
+  "id": "FIX-LOOPBACK-PY",
+  "title": "Rule-pack fixture: loopback-missing-origin-validation (PY)",
+  "class": {
+    "tags": [
+      "1-loopback-origin"
+    ]
+  },
+  "cwe": [
+    "CWE-1385",
+    "CWE-346"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-LOOPBACK-PY::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/loopback-missing-origin-validation.py",
+        "line": 12,
+        "code": "settings = TransportSecuritySettings(enable_dns_rebinding_protection=False)"
+      }
+    },
+    {
+      "case_id": "FIX-LOOPBACK-PY::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/loopback-missing-origin-validation.py",
+        "line": 16,
+        "code": "middleware = TransportSecurityMiddleware(None)"
+      }
+    },
+    {
+      "case_id": "FIX-LOOPBACK-PY::C3",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/loopback-missing-origin-validation.py",
+        "line": 21,
+        "code": "safe_settings = TransportSecuritySettings("
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/loopback-missing-origin-validation.py"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

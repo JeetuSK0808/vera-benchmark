@@ -1,0 +1,13 @@
+{
+  "detector": {
+    "name": "example-grep-baseline",
+    "version": "0.1",
+    "kind": "static",
+    "url": "https://example.org/placeholder",
+    "note": "Illustrative only. A naive baseline that flags obvious missing-origin-check patterns, misses the subtler inert/permissive-default cases, and over-flags one fixed revision. Shows why find-rate alone is not enough."
+  },
+  "flagged": [
+    "MCP-INSPECTOR-2025-49596::vuln",
+    "GENAI-TOOLBOX-2026-11624::fixed"
+  ]
+}

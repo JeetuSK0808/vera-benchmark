@@ -1,0 +1,60 @@
+{
+  "id": "FIX-LOOPBACK-GO",
+  "title": "Rule-pack fixture: loopback-missing-origin-validation (GO)",
+  "class": {
+    "tags": [
+      "1-loopback-origin"
+    ]
+  },
+  "cwe": [
+    "CWE-1385",
+    "CWE-346"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-LOOPBACK-GO::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/loopback-missing-origin-validation.go",
+        "line": 9,
+        "code": "var gorillaUpgrader = websocket.Upgrader{"
+      }
+    },
+    {
+      "case_id": "FIX-LOOPBACK-GO::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/loopback-missing-origin-validation.go",
+        "line": 15,
+        "code": "var acceptOpts = websocket.AcceptOptions{InsecureSkipVerify: true}"
+      }
+    },
+    {
+      "case_id": "FIX-LOOPBACK-GO::C3",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/loopback-missing-origin-validation.go",
+        "line": 19,
+        "code": "var gorillaUpgraderSafe = websocket.Upgrader{"
+      }
+    },
+    {
+      "case_id": "FIX-LOOPBACK-GO::C4",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/loopback-missing-origin-validation.go",
+        "line": 27,
+        "code": "var acceptOptsSafe = websocket.AcceptOptions{OriginPatterns: []string{\"app.example.com\"}}"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/loopback-missing-origin-validation.go"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

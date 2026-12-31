@@ -1,0 +1,69 @@
+{
+  "id": "FIX-INERTMW-TS",
+  "title": "Rule-pack fixture: inert-auth-middleware-passthrough (TS)",
+  "class": {
+    "tags": [
+      "3-inert-control"
+    ]
+  },
+  "cwe": [
+    "CWE-693",
+    "CWE-862"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-INERTMW-TS::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.ts",
+        "line": 7,
+        "code": "function requireAuth(req, res, next) { next(); }"
+      }
+    },
+    {
+      "case_id": "FIX-INERTMW-TS::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.ts",
+        "line": 11,
+        "code": "const ensureAdmin = (req, res, next) => next();"
+      }
+    },
+    {
+      "case_id": "FIX-INERTMW-TS::C3",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.ts",
+        "line": 15,
+        "code": "const verifyToken = (req, res, next) => { next(); };"
+      }
+    },
+    {
+      "case_id": "FIX-INERTMW-TS::C4",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.ts",
+        "line": 19,
+        "code": "function requireAuthReal(req, res, next) {"
+      }
+    },
+    {
+      "case_id": "FIX-INERTMW-TS::C5",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.ts",
+        "line": 26,
+        "code": "const logRequest = (req, res, next) => next();"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/inert-auth-middleware-passthrough.ts"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

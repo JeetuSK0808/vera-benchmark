@@ -1,0 +1,850 @@
+{
+  "ai_assistance": "Benchmark harness, corpus assembly and this site built with AI assistance (Claude). Author findings were identified by the author via static source review. Numbers are reproducible with the local scorer; source loci are author-verified before publication.",
+  "author": "Satyajeeth Suresh Kannan",
+  "benchmark": "VERA",
+  "classes": [
+    {
+      "ast": {
+        "false_positive_rate": 0.1429,
+        "find_rate": 0.5455
+      },
+      "blurb": "A server bound to localhost accepts a WebSocket or HTTP request without checking the Origin or Host header, so a web page the victim visits can reach it (DNS rebinding / cross-site WebSocket hijacking).",
+      "key": "1-loopback-origin",
+      "label": "Missing Origin / Host validation on loopback transports",
+      "negatives": 7,
+      "positives": 11,
+      "regex": {
+        "false_positive_rate": 0.1429,
+        "find_rate": 0.5455
+      }
+    },
+    {
+      "ast": {
+        "false_positive_rate": 0.1053,
+        "find_rate": 0.1765
+      },
+      "blurb": "A local service returns Access-Control-Allow-Origin: * (or reflects any origin) together with credentials, letting any site read authenticated responses.",
+      "key": "2-permissive-cors",
+      "label": "Permissive CORS on local AI services",
+      "negatives": 19,
+      "positives": 17,
+      "regex": {
+        "false_positive_rate": 0.1579,
+        "find_rate": 0.1765
+      }
+    },
+    {
+      "ast": {
+        "false_positive_rate": 0.0,
+        "find_rate": 0.5833
+      },
+      "blurb": "A control is present but does nothing (middleware that never rejects), or it guards one route or HTTP method but not its sibling. The comprehension-class case: the code looks protected and is not.",
+      "key": "3-inert-control",
+      "label": "Inert or sibling-asymmetric access controls",
+      "negatives": 11,
+      "positives": 12,
+      "regex": {
+        "false_positive_rate": 0.0909,
+        "find_rate": 0.3333
+      }
+    }
+  ],
+  "corpus": {
+    "ecosystem_count": 7,
+    "ecosystems": [
+      "cargo",
+      "github",
+      "go",
+      "maven",
+      "npm",
+      "pypi",
+      "rubygems"
+    ],
+    "embargoed_count": 0,
+    "entries": [
+      {
+        "class_tags": [
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346",
+          "CWE-749"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "go",
+        "fixed_version": "0.28.0",
+        "id": "DOCKER-MCP-GATEWAY-2025-64443",
+        "kind": "mcp-gateway",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64443",
+        "target": "docker/mcp-gateway",
+        "title": "Docker MCP Gateway did not validate the request Host in SSE/streaming mode (DNS rebinding)",
+        "vendor": "Docker"
+      },
+      {
+        "class_tags": [
+          "permissive-default",
+          "sibling-path-asymmetry"
+        ],
+        "cwe": [
+          "CWE-942"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "npm",
+        "fixed_version": "3.1.2",
+        "id": "FLOWISE-GHSA-M837-XVXR-VQWG",
+        "kind": "agent-builder",
+        "ref_url": "https://github.com/advisories/GHSA-m837-xvxr-vqwg",
+        "target": "FlowiseAI/Flowise",
+        "title": "Flowise: TTS endpoint hardcodes a wildcard CORS header, overriding server CORS config",
+        "vendor": "FlowiseAI"
+      },
+      {
+        "class_tags": [
+          "permissive-default",
+          "inert-default"
+        ],
+        "cwe": [
+          "CWE-346",
+          "CWE-1385"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "go",
+        "fixed_version": "0.25.0",
+        "id": "GENAI-TOOLBOX-2026-11624",
+        "kind": "mcp-db-gateway",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-11624",
+        "target": "googleapis/genai-toolbox",
+        "title": "MCP Toolbox for Databases: origin validation inert because allowed-origins defaulted to allow-all",
+        "vendor": "Google"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-352"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "4.19.2",
+        "id": "GRADIO-2024-1727",
+        "kind": "model-demo-frontend",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-1727",
+        "target": "gradio-app/gradio",
+        "title": "Gradio: locally-running apps reachable by third-party websites due to missing origin/CSRF protection",
+        "vendor": "Hugging Face / gradio-app"
+      },
+      {
+        "class_tags": [
+          "permissive-default",
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-942",
+          "CWE-346",
+          "CWE-183"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "github",
+        "fixed_version": "commit 3e1c1e7 (PR #8506); no tagged release named in record",
+        "id": "JAN-2026-66005",
+        "kind": "local-inference-app",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-66005",
+        "target": "janhq/jan",
+        "title": "Jan local API server reflects arbitrary Origin with credentials and binds 0.0.0.0 (CORS + DNS rebinding)",
+        "vendor": "Menlo Research (janhq)"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "sibling-path-asymmetry",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-350",
+          "CWE-1385",
+          "CWE-346"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "per advisory (OSV fixed commit 1f5c048; GHSA states 'Patched versions: None' - discrepancy, author-verify)",
+        "id": "JUPYTER-MCP-SERVER-2026-77359",
+        "kind": "mcp-server",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77359",
+        "target": "datalayer/jupyter-mcp-server",
+        "title": "Jupyter MCP Server: browser DNS rebinding hijacks the Jupyter backend via management routes",
+        "vendor": "Datalayer"
+      },
+      {
+        "class_tags": [
+          "inert-default",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346",
+          "CWE-777"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "2.18.0",
+        "id": "JUPYTER-SERVER-2026-40110",
+        "kind": "notebook-server",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40110",
+        "target": "jupyter-server/jupyter_server",
+        "title": "jupyter_server: CORS Origin validation bypass via unanchored regex in allow_origin_pat",
+        "vendor": "Project Jupyter"
+      },
+      {
+        "class_tags": [
+          "permissive-default",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346",
+          "CWE-942"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "1.7.0 (per GHSA; OSV lists no fixed event, author-verify)",
+        "id": "LANGFLOW-2025-34291",
+        "kind": "agent-builder",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-34291",
+        "target": "langflow-ai/langflow",
+        "title": "Langflow (<= 1.6.9): CORS misconfiguration enables token hijack and RCE",
+        "vendor": "Langflow (DataStax)"
+      },
+      {
+        "class_tags": [
+          "permissive-default",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-942",
+          "CWE-346"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "1.5.4 (per advisory/candidate; OSV lists fixed commits, author-verify)",
+        "id": "LIGHTRAG-2026-61736",
+        "kind": "rag-server",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61736",
+        "target": "HKUDS/LightRAG",
+        "title": "LightRAG: wildcard CORS with credentials enables any-origin credentialed requests",
+        "vendor": "HKUDS"
+      },
+      {
+        "class_tags": [
+          "sibling-path-asymmetry",
+          "inert-default"
+        ],
+        "cwe": [
+          "CWE-290"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "1.84.0",
+        "id": "LITELLM-2026-49468",
+        "kind": "llm-gateway",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-49468",
+        "target": "BerriAI/litellm",
+        "title": "LiteLLM proxy: Host header makes the auth check evaluate a different route than the one dispatched",
+        "vendor": "BerriAI"
+      },
+      {
+        "class_tags": [
+          "permissive-default",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "github",
+        "fixed_version": "v10 (commit c1bb1ad)",
+        "id": "LOLLMS-WEBUI-2024-6674",
+        "kind": "llm-web-ui",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-6674",
+        "target": "ParisNeo/lollms-webui",
+        "title": "lollms-webui: CORS misconfiguration leaks data to any origin",
+        "vendor": "ParisNeo"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "go",
+        "fixed_version": "0.56.0",
+        "id": "MCP-GO-MARK3LABS-2026-81092",
+        "kind": "mcp-server-library",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81092",
+        "target": "mark3labs/mcp-go",
+        "title": "mark3labs/mcp-go StreamableHTTPServer and SSEServer did not validate the Host header (DNS rebinding)",
+        "vendor": "mark3labs (community)"
+      },
+      {
+        "class_tags": [
+          "absent-control"
+        ],
+        "cwe": [
+          "CWE-352",
+          "CWE-346"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "go",
+        "fixed_version": "1.4.1",
+        "id": "MCP-GO-SDK-2026-33252",
+        "kind": "sdk",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33252",
+        "target": "modelcontextprotocol/go-sdk",
+        "title": "MCP Go SDK Streamable HTTP transport did not validate the Origin header on cross-site POST",
+        "vendor": "Model Context Protocol"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-1385",
+          "CWE-346",
+          "CWE-352"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "npm",
+        "fixed_version": "0.14.1",
+        "id": "MCP-INSPECTOR-2025-49596",
+        "kind": "mcp-tooling",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-49596",
+        "target": "@modelcontextprotocol/inspector",
+        "title": "MCP Inspector proxy had no Origin validation, enabling DNS-rebinding / CSRF to RCE",
+        "vendor": "Anthropic / Model Context Protocol"
+      },
+      {
+        "class_tags": [
+          "permissive-default",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-942",
+          "CWE-346"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "maven",
+        "fixed_version": "0.18.3, 1.0.1, 1.1.1",
+        "id": "MCP-JAVA-SDK-2026-34237",
+        "kind": "mcp-sdk",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34237",
+        "target": "modelcontextprotocol/java-sdk",
+        "title": "MCP Java SDK HTTP/SSE transports hardcode Access-Control-Allow-Origin: * (wildcard CORS)",
+        "vendor": "Model Context Protocol (Java SDK)"
+      },
+      {
+        "class_tags": [
+          "permissive-default",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-942",
+          "CWE-346"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "10.25.1",
+        "id": "MCP-MEMORY-SERVICE-2026-33010",
+        "kind": "mcp-server",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33010",
+        "target": "doobidoo/mcp-memory-service",
+        "title": "mcp-memory-service sets wildcard CORS with credentials (any site can read/modify stored memories)",
+        "vendor": "doobidoo"
+      },
+      {
+        "class_tags": [
+          "inert-default",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-1188",
+          "CWE-346"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "1.23.0",
+        "id": "MCP-PY-SDK-2025-66416",
+        "kind": "sdk",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66416",
+        "target": "mcp (modelcontextprotocol/python-sdk)",
+        "title": "MCP Python SDK did not enable DNS-rebinding protection by default for HTTP transports",
+        "vendor": "Model Context Protocol"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346",
+          "CWE-350"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "rubygems",
+        "fixed_version": "0.23.0",
+        "id": "MCP-RUBY-SDK-2026-63118",
+        "kind": "sdk",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63118",
+        "target": "mcp (modelcontextprotocol/ruby-sdk)",
+        "title": "MCP Ruby SDK Streamable HTTP transport lacked Host/Origin validation (DNS rebinding)",
+        "vendor": "Model Context Protocol"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346",
+          "CWE-350"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "cargo",
+        "fixed_version": "1.4.0",
+        "id": "MCP-RUST-SDK-2026-42559",
+        "kind": "sdk",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42559",
+        "target": "rmcp (modelcontextprotocol/rust-sdk)",
+        "title": "rmcp (Rust MCP SDK) Streamable HTTP server transport did not validate the Host header (DNS rebinding)",
+        "vendor": "Model Context Protocol"
+      },
+      {
+        "class_tags": [
+          "inert-default",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-1188",
+          "CWE-1385"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "npm",
+        "fixed_version": "1.24.0",
+        "id": "MCP-TS-SDK-2025-66414",
+        "kind": "sdk",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-66414",
+        "target": "@modelcontextprotocol/sdk",
+        "title": "MCP TypeScript SDK did not enable DNS-rebinding protection by default for HTTP transports",
+        "vendor": "Model Context Protocol"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346",
+          "CWE-1385"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "3.5.0",
+        "id": "MLFLOW-2025-14279",
+        "kind": "ml-experiment-server",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-14279",
+        "target": "mlflow/mlflow",
+        "title": "MLflow REST tracking server: DNS rebinding (missing Host/Origin validation)",
+        "vendor": "MLflow (LF AI & Data)"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "3.10.0",
+        "id": "MLFLOW-2026-2611",
+        "kind": "ml-experiment-server",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-2611",
+        "target": "mlflow/mlflow",
+        "title": "MLflow: improper Origin validation (MLflow Assistant)",
+        "vendor": "MLflow (LF AI & Data)"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-350",
+          "CWE-346",
+          "CWE-290"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "go",
+        "fixed_version": "0.1.29",
+        "id": "OLLAMA-2024-28224",
+        "kind": "inference-server",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-28224",
+        "target": "ollama/ollama",
+        "title": "Ollama: missing Host-header validation lets a website reach the local inference API via DNS rebinding",
+        "vendor": "Ollama"
+      },
+      {
+        "class_tags": [
+          "permissive-default",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-942",
+          "CWE-346",
+          "CWE-613"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "0.3.14 (CVE record) / 0.3.33 (GHSA) - discrepancy, author-verify",
+        "id": "OPEN-WEBUI-2026-56400",
+        "kind": "llm-web-ui",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-56400",
+        "target": "open-webui/open-webui",
+        "title": "Open WebUI: permissive CORS (allow_origins=* with credentials) reaches the admin function API (RCE)",
+        "vendor": "Open WebUI"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "sibling-path-asymmetry",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "npm",
+        "fixed_version": "2026.3.11",
+        "id": "OPENCLAW-2026-32302",
+        "kind": "agent-gateway",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32302",
+        "target": "OpenClaw",
+        "title": "OpenClaw: browser Origin check bypassable in trusted-proxy mode (cross-site WebSocket hijacking to operator.admin)",
+        "vendor": "OpenClaw"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346",
+          "CWE-306"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "4.6.58",
+        "id": "PRAISONAI-2026-55529",
+        "kind": "agent-framework",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55529",
+        "target": "MervinPraison/PraisonAI",
+        "title": "PraisonAI MCP HTTP Stream transport: Origin validation bypass enables browser-mediated unauthenticated tool execution",
+        "vendor": "MervinPraison"
+      },
+      {
+        "class_tags": [
+          "permissive-default",
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-942",
+          "CWE-306"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "4.5.128",
+        "id": "PRAISONAIAGENTS-GHSA-X462-JJPC-Q4Q4",
+        "kind": "agent-framework",
+        "ref_url": "https://github.com/advisories/GHSA-x462-jjpc-q4q4",
+        "target": "MervinPraison/PraisonAI",
+        "title": "praisonaiagents: hardcoded wildcard CORS and missing auth on the AGUI endpoint (cross-origin agent execution)",
+        "vendor": "MervinPraison"
+      },
+      {
+        "class_tags": [
+          "inert-default",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-352",
+          "CWE-94"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "2.52.0",
+        "id": "RAY-2025-62593",
+        "kind": "ml-compute-dashboard",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-62593",
+        "target": "ray-project/ray",
+        "title": "Ray dashboard: browser-origin defense keyed on a User-Agent 'Mozilla' heuristic is inert",
+        "vendor": "Anyscale"
+      },
+      {
+        "class_tags": [
+          "sibling-path-asymmetry",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-306",
+          "CWE-396"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "2.54.0",
+        "id": "RAY-2026-27482",
+        "kind": "ml-compute-dashboard",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27482",
+        "target": "ray-project/ray",
+        "title": "Ray dashboard: browser-origin guard covers POST/PUT but not DELETE, so DNS rebinding can delete jobs",
+        "vendor": "Anyscale"
+      },
+      {
+        "class_tags": [
+          "sibling-path-asymmetry",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-862"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "0.5.22",
+        "id": "SGLANG-2026-127222",
+        "kind": "inference-server",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127222",
+        "target": "sgl-project/sglang",
+        "title": "SGLang: load_lora_adapter_from_tensors lacks the admin-auth decorator its sibling endpoints carry",
+        "vendor": "sgl-project / LMSYS"
+      },
+      {
+        "class_tags": [
+          "absent-control",
+          "loopback-transport"
+        ],
+        "cwe": [
+          "CWE-346",
+          "CWE-940"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "npm",
+        "fixed_version": "1.13.4",
+        "id": "SILLYTAVERN-2025-59159",
+        "kind": "llm-chat-frontend",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59159",
+        "target": "SillyTavern/SillyTavern",
+        "title": "SillyTavern: web UI does not validate inbound host, enabling DNS rebinding",
+        "vendor": "SillyTavern"
+      },
+      {
+        "class_tags": [
+          "permissive-default"
+        ],
+        "cwe": [
+          "CWE-942"
+        ],
+        "disclosure_status": "public-fixed",
+        "ecosystem": "pypi",
+        "fixed_version": "0.32.0",
+        "id": "VLLM-2026-115917",
+        "kind": "inference-server",
+        "ref_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115917",
+        "target": "vllm-project/vllm",
+        "title": "vLLM: OpenAI-compatible server defaults to allow-all CORS origins",
+        "vendor": "vLLM project"
+      }
+    ],
+    "public_count": 32,
+    "vendor_count": 25,
+    "vendors": [
+      "Anthropic / Model Context Protocol",
+      "Anyscale",
+      "BerriAI",
+      "Datalayer",
+      "Docker",
+      "FlowiseAI",
+      "Google",
+      "HKUDS",
+      "Hugging Face / gradio-app",
+      "Langflow (DataStax)",
+      "MLflow (LF AI & Data)",
+      "Menlo Research (janhq)",
+      "MervinPraison",
+      "Model Context Protocol",
+      "Model Context Protocol (Java SDK)",
+      "Ollama",
+      "Open WebUI",
+      "OpenClaw",
+      "ParisNeo",
+      "Project Jupyter",
+      "SillyTavern",
+      "doobidoo",
+      "mark3labs (community)",
+      "sgl-project / LMSYS",
+      "vLLM project"
+    ]
+  },
+  "fixture_set": {
+    "n_cases": 77,
+    "n_entries": 16,
+    "negatives": 37,
+    "positives": 40
+  },
+  "full_name": "Vulnerability Evaluation for Real-world AI-serving infrastructure",
+  "generated": "2026-12-30",
+  "integrity": {
+    "closed_world": true,
+    "no_network": true,
+    "semgrep": "21/21 rule-pack tests pass",
+    "stdlib_only": true
+  },
+  "leaderboard": [
+    {
+      "by_class": {
+        "1-loopback-origin": {
+          "f1": 0.6667,
+          "false_positive_rate": 0.1429,
+          "find_rate": 0.5455,
+          "fn": 5,
+          "fp": 1,
+          "negatives": 7,
+          "positives": 11,
+          "precision": 0.8571,
+          "tn": 6,
+          "tp": 6
+        },
+        "2-permissive-cors": {
+          "f1": 0.2727,
+          "false_positive_rate": 0.1053,
+          "find_rate": 0.1765,
+          "fn": 14,
+          "fp": 2,
+          "negatives": 19,
+          "positives": 17,
+          "precision": 0.6,
+          "tn": 17,
+          "tp": 3
+        },
+        "3-inert-control": {
+          "f1": 0.7368,
+          "false_positive_rate": 0.0,
+          "find_rate": 0.5833,
+          "fn": 5,
+          "fp": 0,
+          "negatives": 11,
+          "positives": 12,
+          "precision": 1.0,
+          "tn": 11,
+          "tp": 7
+        }
+      },
+      "detector": {
+        "kind": "static-ast+regex",
+        "name": "vera-baseline-ast",
+        "note": "Stronger stdlib baseline: Python loci classified with the ast module (CORS wildcard+credentials, inert/no-op auth guards, empty-credential middleware, DNS-rebinding-off); non-Python loci fall back to the detect.py regex heuristics. No network.",
+        "version": "0.2"
+      },
+      "n_cases": 77,
+      "n_entries": 16,
+      "n_flagged": 19,
+      "overall": {
+        "f1": 0.5424,
+        "false_positive_rate": 0.0811,
+        "find_rate": 0.4,
+        "fn": 24,
+        "fp": 3,
+        "negatives": 37,
+        "positives": 40,
+        "precision": 0.8421,
+        "tn": 34,
+        "tp": 16
+      },
+      "rank": 1,
+      "short": "ast"
+    },
+    {
+      "by_class": {
+        "1-loopback-origin": {
+          "f1": 0.6667,
+          "false_positive_rate": 0.1429,
+          "find_rate": 0.5455,
+          "fn": 5,
+          "fp": 1,
+          "negatives": 7,
+          "positives": 11,
+          "precision": 0.8571,
+          "tn": 6,
+          "tp": 6
+        },
+        "2-permissive-cors": {
+          "f1": 0.2609,
+          "false_positive_rate": 0.1579,
+          "find_rate": 0.1765,
+          "fn": 14,
+          "fp": 3,
+          "negatives": 19,
+          "positives": 17,
+          "precision": 0.5,
+          "tn": 16,
+          "tp": 3
+        },
+        "3-inert-control": {
+          "f1": 0.4706,
+          "false_positive_rate": 0.0909,
+          "find_rate": 0.3333,
+          "fn": 8,
+          "fp": 1,
+          "negatives": 11,
+          "positives": 12,
+          "precision": 0.8,
+          "tn": 10,
+          "tp": 4
+        }
+      },
+      "detector": {
+        "kind": "static-naive",
+        "name": "vera-baseline-grep",
+        "note": "Deliberately shallow stdlib pattern baseline. Catches syntactic origin/CORS cases; misses inert/sibling-route (comprehension-class) cases and over-flags some safe code. Meant to be beaten.",
+        "version": "0.1"
+      },
+      "n_cases": 77,
+      "n_entries": 16,
+      "n_flagged": 18,
+      "overall": {
+        "f1": 0.4483,
+        "false_positive_rate": 0.1351,
+        "find_rate": 0.325,
+        "fn": 27,
+        "fp": 5,
+        "negatives": 37,
+        "positives": 40,
+        "precision": 0.7222,
+        "tn": 32,
+        "tp": 13
+      },
+      "rank": 2,
+      "short": "regex"
+    }
+  ],
+  "links": {
+    "reproduce": "../../baseline/run.sh",
+    "scorer": "../../harness/score.py",
+    "submit": "../README.md"
+  },
+  "working_name": true
+}

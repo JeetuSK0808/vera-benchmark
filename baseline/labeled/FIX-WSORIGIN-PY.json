@@ -1,0 +1,51 @@
+{
+  "id": "FIX-WSORIGIN-PY",
+  "title": "Rule-pack fixture: missing-ws-server-origin-validation (PY)",
+  "class": {
+    "tags": [
+      "1-loopback-origin"
+    ]
+  },
+  "cwe": [
+    "CWE-1385",
+    "CWE-346"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-WSORIGIN-PY::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/missing-ws-server-origin-validation.py",
+        "line": 7,
+        "code": "server = websockets.serve(echo, \"localhost\", 8765)"
+      }
+    },
+    {
+      "case_id": "FIX-WSORIGIN-PY::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/missing-ws-server-origin-validation.py",
+        "line": 11,
+        "code": "server2 = websockets.server.serve(echo, \"127.0.0.1\", 8766)"
+      }
+    },
+    {
+      "case_id": "FIX-WSORIGIN-PY::C3",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/missing-ws-server-origin-validation.py",
+        "line": 15,
+        "code": "server3 = websockets.serve(echo, \"localhost\", 8765, origins=[\"https://app.example.com\"])"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/missing-ws-server-origin-validation.py"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

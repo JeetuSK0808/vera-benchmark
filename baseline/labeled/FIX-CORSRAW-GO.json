@@ -1,0 +1,51 @@
+{
+  "id": "FIX-CORSRAW-GO",
+  "title": "Rule-pack fixture: permissive-cors-raw (GO)",
+  "class": {
+    "tags": [
+      "2-permissive-cors"
+    ]
+  },
+  "cwe": [
+    "CWE-942",
+    "CWE-346"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-CORSRAW-GO::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.go",
+        "line": 9,
+        "code": "w.Header().Set(\"Access-Control-Allow-Origin\", r.Header.Get(\"Origin\"))"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-GO::C2",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.go",
+        "line": 15,
+        "code": "w.Header().Set(\"Access-Control-Allow-Origin\", \"https://app.example.com\")"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-GO::C3",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.go",
+        "line": 21,
+        "code": "w.Header().Set(\"Vary\", r.Header.Get(\"Origin\"))"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/permissive-cors-raw.go"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

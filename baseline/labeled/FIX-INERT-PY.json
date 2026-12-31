@@ -1,0 +1,87 @@
+{
+  "id": "FIX-INERT-PY",
+  "title": "Rule-pack fixture: inert-protection-control (PY)",
+  "class": {
+    "tags": [
+      "3-inert-control"
+    ]
+  },
+  "cwe": [
+    "CWE-693",
+    "CWE-862"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-INERT-PY::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.py",
+        "line": 7,
+        "code": "def verify_api_key(request):"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-PY::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.py",
+        "line": 13,
+        "code": "def require_admin(request):"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-PY::C3",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.py",
+        "line": 19,
+        "code": "def verify_api_key_real(request):"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-PY::C4",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.py",
+        "line": 28,
+        "code": "def compute_total(items):"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-PY::C5",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.py",
+        "line": 34,
+        "code": "add_api_key_middleware(app, get_keys=lambda: (None, admin_api_key))"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-PY::C6",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.py",
+        "line": 37,
+        "code": "install_auth_middleware(app, api_key=None)"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-PY::C7",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.py",
+        "line": 41,
+        "code": "add_api_key_middleware(app, get_keys=lambda: (regular_api_key, admin_api_key))"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/inert-protection-control.py"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

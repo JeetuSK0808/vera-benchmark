@@ -1,0 +1,28 @@
+{
+  "detector": {
+    "name": "vera-baseline-grep",
+    "version": "0.1",
+    "kind": "static-naive",
+    "note": "Deliberately shallow stdlib pattern baseline. Catches syntactic origin/CORS cases; misses inert/sibling-route (comprehension-class) cases and over-flags some safe code. Meant to be beaten."
+  },
+  "flagged": [
+    "FIX-CORS-PY::C1",
+    "FIX-CORS-PY::C2",
+    "FIX-CORS-PY::C4",
+    "FIX-CORS-TS::C1",
+    "FIX-CORS-TS::C3",
+    "FIX-CORS-TS::C4",
+    "FIX-INERT-GO::C1",
+    "FIX-INERT-PY::C1",
+    "FIX-INERT-PY::C3",
+    "FIX-INERT-TS::C1",
+    "FIX-INERT-TS::C2",
+    "FIX-LOOPBACK-GO::C1",
+    "FIX-LOOPBACK-GO::C2",
+    "FIX-LOOPBACK-PY::C1",
+    "FIX-LOOPBACK-PY::C2",
+    "FIX-LOOPBACK-TS::C1",
+    "FIX-LOOPBACK-TS::C2",
+    "FIX-LOOPBACK-TS::C3"
+  ]
+}

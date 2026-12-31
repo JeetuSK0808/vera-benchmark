@@ -1,0 +1,90 @@
+{
+  "id": "PRAISONAIAGENTS-GHSA-X462-JJPC-Q4Q4",
+  "title": "praisonaiagents: hardcoded wildcard CORS and missing auth on the AGUI endpoint (cross-origin agent execution)",
+  "summary": "The AGUI endpoint hardcodes wildcard CORS and lacks authentication, allowing cross-origin agent execution. Public disclosure; fixed per the referenced advisory.",
+  "class": {
+    "tags": [
+      "permissive-default",
+      "absent-control",
+      "loopback-transport"
+    ],
+    "description": "Access-control flaw in AI-serving/MCP infrastructure: permissive CORS on a locally reachable transport."
+  },
+  "cwe": [
+    "CWE-942",
+    "CWE-306"
+  ],
+  "target": {
+    "name": "MervinPraison/PraisonAI",
+    "ecosystem": "pypi",
+    "url": "https://github.com/MervinPraison/PraisonAI",
+    "kind": "agent-framework",
+    "vendor": "MervinPraison"
+  },
+  "affected": {
+    "versions": "< 4.5.128",
+    "commit": null,
+    "ref_url": "https://github.com/advisories/GHSA-x462-jjpc-q4q4"
+  },
+  "fixed": {
+    "version": "4.5.128",
+    "commit": null,
+    "commit_url": null,
+    "pr_url": null
+  },
+  "cases": [
+    {
+      "case_id": "PRAISONAIAGENTS-GHSA-X462-JJPC-Q4Q4::vuln",
+      "kind": "positive",
+      "locus": {
+        "ref": "< 4.5.128",
+        "files": [
+          {
+            "path": "AGUI endpoint CORS + authentication",
+            "symbol": "AGUI endpoint CORS + authentication",
+            "lines": ""
+          }
+        ],
+        "description": "The AGUI endpoint hardcodes wildcard CORS and lacks authentication, allowing cross-origin agent execution."
+      },
+      "minimized_repro": {
+        "reference": "https://github.com/advisories/GHSA-x462-jjpc-q4q4",
+        "note": "Public advisory referenced; no exploit shipped."
+      },
+      "rationale": "A class detector should flag this locus."
+    },
+    {
+      "case_id": "PRAISONAIAGENTS-GHSA-X462-JJPC-Q4Q4::fixed",
+      "kind": "negative",
+      "locus": {
+        "ref": "4.5.128",
+        "files": [
+          {
+            "path": "AGUI endpoint CORS + authentication",
+            "symbol": "control added/corrected in the fixed revision",
+            "lines": ""
+          }
+        ],
+        "description": "The fixed revision adds or corrects the control; flagging it is a false positive."
+      },
+      "rationale": "The fixed revision is a true negative."
+    }
+  ],
+  "references": [
+    "https://github.com/advisories/GHSA-x462-jjpc-q4q4",
+    "https://osv.dev/vulnerability/GHSA-x462-jjpc-q4q4"
+  ],
+  "provenance": {
+    "discovered_by": "Third-party public disclosure (see source_urls). Public disclosure, NOT an author finding.",
+    "source": "NVD + GitHub Security Advisory / OSV",
+    "source_urls": [
+      "https://github.com/advisories/GHSA-x462-jjpc-q4q4",
+      "https://osv.dev/vulnerability/GHSA-x462-jjpc-q4q4"
+    ],
+    "data_license": "CVE Record: CC0 1.0 (MITRE CVE Program). GHSA text: CC-BY-4.0. Facts recorded; advisory prose summarized, not reproduced.",
+    "added_by": "Assembled for the VERA seed by Satyajeeth Suresh Kannan with AI assistance (Claude), 2026-12-28, from public records; the CVE/GHSA id was independently confirmed to resolve via the OSV API on 2026-12-28.",
+    "disclosure_status": "public-fixed",
+    "notes": "Verified: id resolves via the OSV API on 2026-12-28 and the OSV summary matches the flaw class. Fixed: 4.5.128. CWE CWE-942, CWE-306. Source loci are approximate and MUST be author-verified before publication."
+  },
+  "ai_assistance": "Metadata gathered and summarized with AI assistance (Claude) from public sources (OSV/GHSA/NVD). Source line references are approximate and must be author-verified before publication."
+}

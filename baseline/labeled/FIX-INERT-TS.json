@@ -1,0 +1,60 @@
+{
+  "id": "FIX-INERT-TS",
+  "title": "Rule-pack fixture: inert-protection-control (TS)",
+  "class": {
+    "tags": [
+      "3-inert-control"
+    ]
+  },
+  "cwe": [
+    "CWE-693",
+    "CWE-862"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-INERT-TS::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.ts",
+        "line": 6,
+        "code": "const isAuthorized = (req) => true;"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-TS::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.ts",
+        "line": 10,
+        "code": "function verifyToken(req) { return true; }"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-TS::C3",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.ts",
+        "line": 14,
+        "code": "const isAuthorizedReal = (req) => req.headers[\"x-api-key\"] === SECRET;"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-TS::C4",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.ts",
+        "line": 18,
+        "code": "const computeArea = (r) => true;"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/inert-protection-control.ts"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

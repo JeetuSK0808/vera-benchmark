@@ -1,0 +1,88 @@
+{
+  "id": "FLOWISE-GHSA-M837-XVXR-VQWG",
+  "title": "Flowise: TTS endpoint hardcodes a wildcard CORS header, overriding server CORS config",
+  "summary": "Flowise's text-to-speech endpoint set an Access-Control-Allow-Origin wildcard header directly, independent of the server's configured CORS policy, so any web page could invoke speech generation cross-origin using the victim's stored credentials. Fixed in 3.1.2 by removing the hardcoded header and letting the server CORS middleware govern the route.",
+  "class": {
+    "tags": [
+      "permissive-default",
+      "sibling-path-asymmetry"
+    ],
+    "description": "One route hardcodes allow-all CORS regardless of the server-wide configuration, so the sibling TTS route is permissively exposed while the rest of the surface may be locked down."
+  },
+  "cwe": [
+    "CWE-942"
+  ],
+  "target": {
+    "name": "FlowiseAI/Flowise",
+    "ecosystem": "npm",
+    "url": "https://github.com/FlowiseAI/Flowise",
+    "kind": "agent-builder",
+    "vendor": "FlowiseAI"
+  },
+  "affected": {
+    "versions": "<= 3.1.1",
+    "commit": null,
+    "ref_url": "https://osv.dev/vulnerability/GHSA-m837-xvxr-vqwg"
+  },
+  "fixed": {
+    "version": "3.1.2",
+    "commit": null,
+    "commit_url": null,
+    "pr_url": null
+  },
+  "cases": [
+    {
+      "case_id": "FLOWISE-GHSA-M837-XVXR-VQWG::vuln",
+      "kind": "positive",
+      "locus": {
+        "ref": "<= 3.1.1",
+        "files": [
+          {
+            "path": "packages/server/src/controllers/text-to-speech/index.ts",
+            "symbol": "hardcoded Access-Control-Allow-Origin: *",
+            "lines": "83"
+          }
+        ],
+        "description": "The TTS controller writes a wildcard Access-Control-Allow-Origin header directly, bypassing the server's CORS configuration, so any origin can call it with the user's credentials."
+      },
+      "minimized_repro": {
+        "reference": "https://github.com/advisories/GHSA-m837-xvxr-vqwg",
+        "note": "Public GHSA-m837-xvxr-vqwg; VERA references it. No exploit shipped."
+      },
+      "rationale": "A detector should flag a route that hardcodes a wildcard CORS header independent of (and overriding) the server-wide CORS policy."
+    },
+    {
+      "case_id": "FLOWISE-GHSA-M837-XVXR-VQWG::fixed",
+      "kind": "negative",
+      "locus": {
+        "ref": "3.1.2",
+        "files": [
+          {
+            "path": "packages/server/src/controllers/text-to-speech/index.ts",
+            "symbol": "hardcoded CORS header removed; server CORS middleware governs",
+            "lines": ""
+          }
+        ],
+        "description": "3.1.2 removes the hardcoded wildcard header so the TTS route follows the server's configured CORS policy like its siblings."
+      },
+      "rationale": "3.1.2 with the route governed by server CORS config is a true negative; flagging it is a false positive."
+    }
+  ],
+  "references": [
+    "https://github.com/advisories/GHSA-m837-xvxr-vqwg",
+    "https://osv.dev/vulnerability/GHSA-m837-xvxr-vqwg"
+  ],
+  "provenance": {
+    "discovered_by": "Third-party public disclosure (see source_urls). Public disclosure, NOT an author finding.",
+    "source": "GitHub Security Advisory (GHSA-m837-xvxr-vqwg) + OSV",
+    "source_urls": [
+      "https://github.com/advisories/GHSA-m837-xvxr-vqwg",
+      "https://osv.dev/vulnerability/GHSA-m837-xvxr-vqwg"
+    ],
+    "data_license": "CVE Record: CC0 1.0 (MITRE CVE Program terms). GHSA text: CC-BY-4.0. Facts recorded; advisory prose summarized, not reproduced.",
+    "added_by": "Assembled for the VERA seed by Satyajeeth Suresh Kannan with AI assistance (Claude), 2026-12-27, from public records.",
+    "disclosure_status": "public-fixed",
+    "notes": "Fixed in 3.1.2; GHSA-m837-xvxr-vqwg; CWE-942. The GitHub advisory reports NO known CVE; some third-party trackers list CVE-2026-56277 for the same issue (author-verify before citing a CVE id). Verified via web 2026-12-27. Broadens to an agent/LLM-flow builder and the 'per-route CORS override' sub-class. Source loci from the advisory (file + line 83); author-verify."
+  },
+  "ai_assistance": "Metadata gathered and summarized with AI assistance (Claude) from public sources. Source line references are approximate and must be author-verified before publication."
+}

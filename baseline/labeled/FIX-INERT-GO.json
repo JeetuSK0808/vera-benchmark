@@ -1,0 +1,60 @@
+{
+  "id": "FIX-INERT-GO",
+  "title": "Rule-pack fixture: inert-protection-control (GO)",
+  "class": {
+    "tags": [
+      "3-inert-control"
+    ]
+  },
+  "cwe": [
+    "CWE-693",
+    "CWE-862"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-INERT-GO::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.go",
+        "line": 7,
+        "code": "func checkAuth(r *http.Request) bool { return true }"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-GO::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.go",
+        "line": 11,
+        "code": "func (a *Authenticator) Verify(token string) bool { return true }"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-GO::C3",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.go",
+        "line": 15,
+        "code": "func checkAuthReal(r *http.Request) bool { return r.Header.Get(\"X-Api-Key\") == secret }"
+      }
+    },
+    {
+      "case_id": "FIX-INERT-GO::C4",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/inert-protection-control.go",
+        "line": 19,
+        "code": "func computeSum(a int, b int) bool { return true }"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/inert-protection-control.go"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

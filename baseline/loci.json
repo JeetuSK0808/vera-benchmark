@@ -1,0 +1,387 @@
+[
+  {
+    "case_id": "FIX-INERTMW-GO::C1",
+    "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.go",
+    "line": 8
+  },
+  {
+    "case_id": "FIX-INERTMW-GO::C2",
+    "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.go",
+    "line": 16
+  },
+  {
+    "case_id": "FIX-INERTMW-GO::C3",
+    "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.go",
+    "line": 28
+  },
+  {
+    "case_id": "FIX-INERTMW-TS::C1",
+    "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.ts",
+    "line": 7
+  },
+  {
+    "case_id": "FIX-INERTMW-TS::C2",
+    "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.ts",
+    "line": 11
+  },
+  {
+    "case_id": "FIX-INERTMW-TS::C3",
+    "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.ts",
+    "line": 15
+  },
+  {
+    "case_id": "FIX-INERTMW-TS::C4",
+    "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.ts",
+    "line": 19
+  },
+  {
+    "case_id": "FIX-INERTMW-TS::C5",
+    "file": "../../detection-rules/tests/inert-auth-middleware-passthrough.ts",
+    "line": 26
+  },
+  {
+    "case_id": "FIX-INERT-GO::C1",
+    "file": "../../detection-rules/tests/inert-protection-control.go",
+    "line": 7
+  },
+  {
+    "case_id": "FIX-INERT-GO::C2",
+    "file": "../../detection-rules/tests/inert-protection-control.go",
+    "line": 11
+  },
+  {
+    "case_id": "FIX-INERT-GO::C3",
+    "file": "../../detection-rules/tests/inert-protection-control.go",
+    "line": 15
+  },
+  {
+    "case_id": "FIX-INERT-GO::C4",
+    "file": "../../detection-rules/tests/inert-protection-control.go",
+    "line": 19
+  },
+  {
+    "case_id": "FIX-INERT-PY::C1",
+    "file": "../../detection-rules/tests/inert-protection-control.py",
+    "line": 7
+  },
+  {
+    "case_id": "FIX-INERT-PY::C2",
+    "file": "../../detection-rules/tests/inert-protection-control.py",
+    "line": 13
+  },
+  {
+    "case_id": "FIX-INERT-PY::C3",
+    "file": "../../detection-rules/tests/inert-protection-control.py",
+    "line": 19
+  },
+  {
+    "case_id": "FIX-INERT-PY::C4",
+    "file": "../../detection-rules/tests/inert-protection-control.py",
+    "line": 28
+  },
+  {
+    "case_id": "FIX-INERT-PY::C5",
+    "file": "../../detection-rules/tests/inert-protection-control.py",
+    "line": 34
+  },
+  {
+    "case_id": "FIX-INERT-PY::C6",
+    "file": "../../detection-rules/tests/inert-protection-control.py",
+    "line": 37
+  },
+  {
+    "case_id": "FIX-INERT-PY::C7",
+    "file": "../../detection-rules/tests/inert-protection-control.py",
+    "line": 41
+  },
+  {
+    "case_id": "FIX-INERT-TS::C1",
+    "file": "../../detection-rules/tests/inert-protection-control.ts",
+    "line": 6
+  },
+  {
+    "case_id": "FIX-INERT-TS::C2",
+    "file": "../../detection-rules/tests/inert-protection-control.ts",
+    "line": 10
+  },
+  {
+    "case_id": "FIX-INERT-TS::C3",
+    "file": "../../detection-rules/tests/inert-protection-control.ts",
+    "line": 14
+  },
+  {
+    "case_id": "FIX-INERT-TS::C4",
+    "file": "../../detection-rules/tests/inert-protection-control.ts",
+    "line": 18
+  },
+  {
+    "case_id": "FIX-LOOPBACK-GO::C1",
+    "file": "../../detection-rules/tests/loopback-missing-origin-validation.go",
+    "line": 9
+  },
+  {
+    "case_id": "FIX-LOOPBACK-GO::C2",
+    "file": "../../detection-rules/tests/loopback-missing-origin-validation.go",
+    "line": 15
+  },
+  {
+    "case_id": "FIX-LOOPBACK-GO::C3",
+    "file": "../../detection-rules/tests/loopback-missing-origin-validation.go",
+    "line": 19
+  },
+  {
+    "case_id": "FIX-LOOPBACK-GO::C4",
+    "file": "../../detection-rules/tests/loopback-missing-origin-validation.go",
+    "line": 27
+  },
+  {
+    "case_id": "FIX-LOOPBACK-PY::C1",
+    "file": "../../detection-rules/tests/loopback-missing-origin-validation.py",
+    "line": 12
+  },
+  {
+    "case_id": "FIX-LOOPBACK-PY::C2",
+    "file": "../../detection-rules/tests/loopback-missing-origin-validation.py",
+    "line": 16
+  },
+  {
+    "case_id": "FIX-LOOPBACK-PY::C3",
+    "file": "../../detection-rules/tests/loopback-missing-origin-validation.py",
+    "line": 21
+  },
+  {
+    "case_id": "FIX-LOOPBACK-TS::C1",
+    "file": "../../detection-rules/tests/loopback-missing-origin-validation.ts",
+    "line": 7
+  },
+  {
+    "case_id": "FIX-LOOPBACK-TS::C2",
+    "file": "../../detection-rules/tests/loopback-missing-origin-validation.ts",
+    "line": 11
+  },
+  {
+    "case_id": "FIX-LOOPBACK-TS::C3",
+    "file": "../../detection-rules/tests/loopback-missing-origin-validation.ts",
+    "line": 15
+  },
+  {
+    "case_id": "FIX-LOOPBACK-TS::C4",
+    "file": "../../detection-rules/tests/loopback-missing-origin-validation.ts",
+    "line": 24
+  },
+  {
+    "case_id": "FIX-WSORIGIN-PY::C1",
+    "file": "../../detection-rules/tests/missing-ws-server-origin-validation.py",
+    "line": 7
+  },
+  {
+    "case_id": "FIX-WSORIGIN-PY::C2",
+    "file": "../../detection-rules/tests/missing-ws-server-origin-validation.py",
+    "line": 11
+  },
+  {
+    "case_id": "FIX-WSORIGIN-PY::C3",
+    "file": "../../detection-rules/tests/missing-ws-server-origin-validation.py",
+    "line": 15
+  },
+  {
+    "case_id": "FIX-WSORIGIN-TS::C1",
+    "file": "../../detection-rules/tests/missing-ws-server-origin-validation.ts",
+    "line": 7
+  },
+  {
+    "case_id": "FIX-WSORIGIN-TS::C2",
+    "file": "../../detection-rules/tests/missing-ws-server-origin-validation.ts",
+    "line": 11
+  },
+  {
+    "case_id": "FIX-WSORIGIN-TS::C3",
+    "file": "../../detection-rules/tests/missing-ws-server-origin-validation.ts",
+    "line": 15
+  },
+  {
+    "case_id": "FIX-WSORIGIN-TS::C4",
+    "file": "../../detection-rules/tests/missing-ws-server-origin-validation.ts",
+    "line": 19
+  },
+  {
+    "case_id": "FIX-CORS-GO::C1",
+    "file": "../../detection-rules/tests/permissive-cors-localhost.go",
+    "line": 8
+  },
+  {
+    "case_id": "FIX-CORS-GO::C2",
+    "file": "../../detection-rules/tests/permissive-cors-localhost.go",
+    "line": 12
+  },
+  {
+    "case_id": "FIX-CORS-GO::C3",
+    "file": "../../detection-rules/tests/permissive-cors-localhost.go",
+    "line": 19
+  },
+  {
+    "case_id": "FIX-CORS-PY::C1",
+    "file": "../../detection-rules/tests/permissive-cors-localhost.py",
+    "line": 10
+  },
+  {
+    "case_id": "FIX-CORS-PY::C2",
+    "file": "../../detection-rules/tests/permissive-cors-localhost.py",
+    "line": 15
+  },
+  {
+    "case_id": "FIX-CORS-PY::C3",
+    "file": "../../detection-rules/tests/permissive-cors-localhost.py",
+    "line": 19
+  },
+  {
+    "case_id": "FIX-CORS-PY::C4",
+    "file": "../../detection-rules/tests/permissive-cors-localhost.py",
+    "line": 25
+  },
+  {
+    "case_id": "FIX-CORS-TS::C1",
+    "file": "../../detection-rules/tests/permissive-cors-localhost.ts",
+    "line": 7
+  },
+  {
+    "case_id": "FIX-CORS-TS::C2",
+    "file": "../../detection-rules/tests/permissive-cors-localhost.ts",
+    "line": 11
+  },
+  {
+    "case_id": "FIX-CORS-TS::C3",
+    "file": "../../detection-rules/tests/permissive-cors-localhost.ts",
+    "line": 15
+  },
+  {
+    "case_id": "FIX-CORS-TS::C4",
+    "file": "../../detection-rules/tests/permissive-cors-localhost.ts",
+    "line": 19
+  },
+  {
+    "case_id": "FIX-CORSRAW-GO::C1",
+    "file": "../../detection-rules/tests/permissive-cors-raw.go",
+    "line": 9
+  },
+  {
+    "case_id": "FIX-CORSRAW-GO::C2",
+    "file": "../../detection-rules/tests/permissive-cors-raw.go",
+    "line": 15
+  },
+  {
+    "case_id": "FIX-CORSRAW-GO::C3",
+    "file": "../../detection-rules/tests/permissive-cors-raw.go",
+    "line": 21
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C1",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 13
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C2",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 17
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C3",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 21
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C4",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 25
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C5",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 35
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C6",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 42
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C7",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 49
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C8",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 59
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C9",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 63
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C10",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 67
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C11",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 71
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C12",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 77
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C13",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 81
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C14",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 85
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C15",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 89
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C16",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 100
+  },
+  {
+    "case_id": "FIX-CORSRAW-PY::C17",
+    "file": "../../detection-rules/tests/permissive-cors-raw.py",
+    "line": 104
+  },
+  {
+    "case_id": "FIX-CORSRAW-TS::C1",
+    "file": "../../detection-rules/tests/permissive-cors-raw.ts",
+    "line": 7
+  },
+  {
+    "case_id": "FIX-CORSRAW-TS::C2",
+    "file": "../../detection-rules/tests/permissive-cors-raw.ts",
+    "line": 11
+  },
+  {
+    "case_id": "FIX-CORSRAW-TS::C3",
+    "file": "../../detection-rules/tests/permissive-cors-raw.ts",
+    "line": 15
+  },
+  {
+    "case_id": "FIX-CORSRAW-TS::C4",
+    "file": "../../detection-rules/tests/permissive-cors-raw.ts",
+    "line": 19
+  },
+  {
+    "case_id": "FIX-CORSRAW-TS::C5",
+    "file": "../../detection-rules/tests/permissive-cors-raw.ts",
+    "line": 23
+  }
+]

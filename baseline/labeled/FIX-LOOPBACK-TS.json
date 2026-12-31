@@ -1,0 +1,60 @@
+{
+  "id": "FIX-LOOPBACK-TS",
+  "title": "Rule-pack fixture: loopback-missing-origin-validation (TS)",
+  "class": {
+    "tags": [
+      "1-loopback-origin"
+    ]
+  },
+  "cwe": [
+    "CWE-1385",
+    "CWE-346"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-LOOPBACK-TS::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/loopback-missing-origin-validation.ts",
+        "line": 7,
+        "code": "const t1 = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() });"
+      }
+    },
+    {
+      "case_id": "FIX-LOOPBACK-TS::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/loopback-missing-origin-validation.ts",
+        "line": 11,
+        "code": "const t2 = new SSEServerTransport(\"/messages\", res);"
+      }
+    },
+    {
+      "case_id": "FIX-LOOPBACK-TS::C3",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/loopback-missing-origin-validation.ts",
+        "line": 15,
+        "code": "const t3 = new StreamableHTTPServerTransport({"
+      }
+    },
+    {
+      "case_id": "FIX-LOOPBACK-TS::C4",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/loopback-missing-origin-validation.ts",
+        "line": 24,
+        "code": "const t4 = new StdioServerTransport();"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/loopback-missing-origin-validation.ts"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

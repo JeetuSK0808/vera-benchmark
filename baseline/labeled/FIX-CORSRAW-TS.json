@@ -1,0 +1,69 @@
+{
+  "id": "FIX-CORSRAW-TS",
+  "title": "Rule-pack fixture: permissive-cors-raw (TS)",
+  "class": {
+    "tags": [
+      "2-permissive-cors"
+    ]
+  },
+  "cwe": [
+    "CWE-942",
+    "CWE-346"
+  ],
+  "cases": [
+    {
+      "case_id": "FIX-CORSRAW-TS::C1",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.ts",
+        "line": 7,
+        "code": "res.setHeader(\"Access-Control-Allow-Origin\", req.headers.origin);"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-TS::C2",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.ts",
+        "line": 11,
+        "code": "res.header(\"Access-Control-Allow-Origin\", req.headers[\"origin\"]);"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-TS::C3",
+      "kind": "positive",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.ts",
+        "line": 15,
+        "code": "res.set(\"Access-Control-Allow-Origin\", req.headers.origin);"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-TS::C4",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.ts",
+        "line": 19,
+        "code": "res.setHeader(\"Access-Control-Allow-Origin\", \"https://app.example.com\");"
+      }
+    },
+    {
+      "case_id": "FIX-CORSRAW-TS::C5",
+      "kind": "negative",
+      "locus": {
+        "file": "../../detection-rules/tests/permissive-cors-raw.ts",
+        "line": 23,
+        "code": "res.setHeader(\"Vary\", req.headers.origin);"
+      }
+    }
+  ],
+  "provenance": {
+    "discovered_by": "Original minimized fixtures authored for the VERA rule-pack; NOT third-party source code.",
+    "source_urls": [
+      "local:detection-rules/tests/permissive-cors-raw.ts"
+    ],
+    "data_license": "MIT (original fixtures)",
+    "disclosure_status": "synthetic-fixture",
+    "added_by": "VERA baseline wiring (Satyajeeth Suresh Kannan, AI-assisted), 2026-12-27."
+  }
+}

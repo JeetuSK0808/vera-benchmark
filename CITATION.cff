@@ -1,0 +1,38 @@
+# Citation File Format 1.2.0 (https://citation-file-format.github.io/).
+# On release: set date-released to the Zenodo publish date and replace the placeholder DOI.
+cff-version: 1.2.0
+message: "If you use VERA, please cite it using the metadata in this file."
+title: "VERA: a benchmark for inert, sibling-route, and missing-Origin access-control flaws in AI-serving and MCP infrastructure"
+abstract: >-
+  VERA is a labeled benchmark and detector suite for a recurring access-control
+  failure class in AI model-serving, Model Context Protocol (MCP), and agent
+  infrastructure: a protection enforced on one route or transport but left off a
+  sibling that reaches the same resource, present-but-inert controls, missing
+  WebSocket Origin validation, permissive CORS on local servers, and bypassable
+  read-only or scope guards. The public corpus holds OSV-verified, publicly
+  disclosed CVEs across many vendors and ecosystems, with reference detectors
+  (Semgrep/CodeQL and AST/regex baselines), a scoring harness that reports both
+  find-rate and false-positive-rate, and a leaderboard.
+type: dataset
+authors:
+  - family-names: "Kannan"
+    given-names: "Satyajeeth Suresh"
+    affiliation: "The Quintessential Gate"
+version: "1.0.0"
+# date-released: "YYYY-MM-DD"   # set on the day you release
+repository-code: "https://github.com/JeetuSK0808/vera-benchmark"   # confirm final repo URL
+license: Apache-2.0
+keywords:
+  - AI security
+  - Model Context Protocol
+  - MCP
+  - access control
+  - authorization
+  - CSWSH
+  - CORS
+  - benchmark
+  - vulnerability-detection
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.0000000"   # placeholder concept DOI - replace after minting on Zenodo
+    description: "Zenodo concept DOI (resolves to the latest version). Placeholder until minted."
